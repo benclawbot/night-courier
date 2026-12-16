@@ -2,107 +2,186 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#10162f">
-  <meta name="description" content="A one-button orbital delivery game. Swing around moons, launch on gold and thread the rings on your night shift.">
-  <title>Night Courier · Orbital Arcade</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0b1027">
+  <meta name="description" content="Steal the gold inside your own flight trail. Bank a safe haul or risk it for triple in Night Courier: Blackout Run.">
+  <title>Night Courier · Blackout Run</title>
   <link rel="icon" href="./icon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="./style.css">
-  <script type="module" src="./main.mjs"></script>
+  <link rel="stylesheet" href="./blackout.css">
+  <script type="module" src="./blackout-ui.mjs"></script>
 </head>
 <body data-phase="title">
-<main aria-label="Night Courier">
-  <canvas id="flight" tabindex="0" aria-label="Night Courier playfield" aria-describedby="instructions">Night Courier needs a browser with Canvas support.</canvas>
-  <p id="instructions" class="sr">Hold anywhere on the flight screen, or hold Space, to orbit a moon. Release when the guide turns gold. Aim through each ring, and keep all three hull points. Press P or Escape to pause.</p>
-
-  <header id="intro">
-    <div class="imprint">
-      <svg viewBox="0 0 44 24" aria-hidden="true" fill="currentColor">
-        <path d="M1 7h12l-1 3H3zm4 5h6l-1 3H7zm11-7 8 10L42 5l-5 16H11zM18 3h22L25 11z"/>
-      </svg>
-      Orbital Post
-    </div>
-    <h1>
-      <span class="sr">Night Courier</span>
-      <!-- Hand-lettered two-line launch insignia. -->
-      <svg viewBox="0 0 384 172" aria-hidden="true" fill="currentColor" fill-rule="evenodd">
-        <g transform="translate(24 1) skewX(-8)">
-          <defs><g id="wordmark">
-            <path d="M1 0h26l18 47V0h21v87H41L22 40v47H1Z"/>
-            <path d="M73 0h25v87H73Z"/>
-            <path d="M105 22Q105 0 128 0h24q22 0 22 21v11h-24v-9q0-5-5-5h-10q-5 0-5 5v41q0 5 5 5h9q6 0 6-5v-9h-11V39h35v27q0 21-22 21h-24q-23 0-23-22Z"/>
-            <path d="M181 0h25v33h17V0h25v87h-25V54h-17v33h-25Z"/>
-            <path d="M254 0h70v21h-22v66h-26V21h-22Z"/>
-            <path fill="var(--coral)" d="M314 68h29v19h-29Zm10-27h19v18h-19Z"/>
-            <g transform="translate(1 94)">
-              <path d="M0 18Q0 0 18 0h17q18 0 18 18v12H33V19q0-4-4-4h-5q-4 0-4 4v35q0 4 4 4h5q4 0 4-4V43h20v12q0 18-18 18H18Q0 73 0 55Z"/>
-              <path d="M58 18Q58 0 76 0h18q18 0 18 18v37q0 18-18 18H76Q58 73 58 55Zm20 1v35q0 4 4 4h6q4 0 4-4V19q0-4-4-4h-6q-4 0-4 4Z"/>
-              <path d="M117 0h20v54q0 4 4 4h6q4 0 4-4V0h20v55q0 18-18 18h-18q-18 0-18-18Z"/>
-              <path id="r" d="M177 0h34q18 0 18 17v12q0 11-10 15l13 29h-22l-10-26h-3v26h-20Zm20 15v18h8q4 0 4-4V19q0-4-4-4Z"/>
-              <path d="M236 0h20v73h-20Z"/>
-              <path d="M262 0h44v16h-24v12h21v15h-21v14h24v16h-44Z"/>
-              <use href="#r" x="134"/>
+<main id="app" aria-label="Night Courier: Blackout Run">
+  <section id="lobby" aria-label="Start a run">
+    <div class="identity">
+      <div class="imprint">
+        <svg viewBox="0 0 44 24" width="34" fill="currentColor" aria-hidden="true">
+          <path d="M1 7h12l-1 3H3zm4 5h6l-1 3H7zm11-7 8 10L42 5l-5 16H11zM18 3h22L25 11z"/>
+        </svg>
+        Night Courier
+      </div>
+      <h1>
+        <span class="sr">Blackout Run</span>
+        <svg viewBox="0 0 406 140" fill="currentColor" fill-rule="evenodd" aria-hidden="true">
+          <defs>
+            <g id="logo">
+              <path d="M0 0h28q15 0 15 15v7q0 8-7 11 8 2 8 11v8q0 15-15 15H0zm17 13v14h5q4 0 4-4v-6q0-4-4-4zm0 26v15h6q4 0 4-4v-7q0-4-4-4z"/>
+              <path d="M48 0h18v51h18v16H48z"/>
+              <path d="M98 0h25l13 67h-18l-2-12h-12l-2 12H85zm8 42h8l-4-27z"/>
+              <path d="M137 16Q137 0 153 0h13q16 0 16 16v11h-18V17q0-4-4-4h-1q-4 0-4 4v33q0 4 4 4h1q4 0 4-4V39h18v12q0 16-16 16h-13q-16 0-16-16z"/>
+              <path d="M186 0h18v25L215 0h20l-16 32 17 35h-20l-12-28v28h-18z"/>
+              <path d="M237 16Q237 0 253 0h13q16 0 16 16v35q0 16-16 16h-13q-16 0-16-16zm18 1v33q0 4 4 4h1q4 0 4-4V17q0-4-4-4h-1q-4 0-4 4z"/>
+              <path d="M286 0h18v50q0 4 4 4h1q4 0 4-4V0h18v51q0 16-16 16h-13q-16 0-16-16z"/>
+              <path d="M334 0h45v16h-13v51h-19V16h-13z"/>
             </g>
+            <g id="run">
+              <path d="M0 0h33q13 0 13 13v9q0 10-9 12l12 24H29l-10-21v21H0zm19 12v14h5q4 0 4-4v-6q0-4-4-4z"/>
+              <path d="M52 0h19v41q0 4 4 4h2q4 0 4-4V0h19v42q0 16-16 16H68q-16 0-16-16z"/>
+              <path d="M105 0h20l13 29V0h17v58h-19l-14-29v29h-17z"/>
+            </g>
+          </defs>
+          <g transform="translate(24 1) skewX(-10)">
+            <use href="#logo" y="5" fill="#fa563c"/><use href="#logo"/>
+            <use href="#run" x="112" y="81" fill="#bf452e"/><use href="#run" x="112" y="76" fill="#ffcb58"/>
+            <path d="M3 82h100v9H3zm28 16h72v8H31zm28 15h44v7H59zm217-31h100v9H276zm0 16h72v8h-72zm0 15h44v7h-44z" fill="#ff634b"/>
           </g>
-          </defs><use href="#wordmark" transform="translate(-1 4)" fill="var(--coral)" />
-          <use href="#wordmark" />
+        </svg>
+      </h1>
+    </div>
+
+    <!-- Original flight poster. The illuminated wake visibly crosses itself. -->
+    <div class="poster" aria-hidden="true">
+      <svg viewBox="0 0 440 344" fill="none">
+        <defs>
+          <radialGradient id="sun" cx=".3" cy=".21" r=".8">
+            <stop stop-color="#ffbc55"/><stop offset=".55" stop-color="#ff6349"/><stop offset="1" stop-color="#b42b53"/>
+          </radialGradient>
+          <radialGradient id="haze">
+            <stop stop-color="#6453b8" stop-opacity=".6"/><stop offset="1" stop-color="#4c45bd" stop-opacity="0"/>
+          </radialGradient>
+          <pattern id="dots" patternUnits="userSpaceOnUse" width="5" height="5" patternTransform="rotate(-21)">
+            <circle cx="2.5" cy="2.5" r="1.25" fill="#371438" opacity=".55"/>
+          </pattern>
+          <clipPath id="disk"><circle cx="207" cy="170" r="136"/></clipPath>
+          <path id="path" d="M-78 281C59 267 211 209 241 130C268 58 147 70 109 130C61 206 113 278 213 255C278 240 318 179 353 100" />
+          <g id="gold" stroke-linejoin="round" stroke-width="2">
+            <path d="M0-19 17-6 14 10 0 19-14 10-17-6Z" fill="#e87d23" stroke="#271839"/>
+            <path d="M-16-6 0-18 16-6 0 6Z" stroke="#fff3b4" fill="#ffcb49"/>
+            <path d="M0 6v11l-13-8-3-14" fill="#ffad32"/>
+            <path d="M-8-12 8 0 7 13" stroke="#fff3b4" stroke-width="4"/>
+          </g>
+          <path id="shine" d="M0-18 3-3 14 0 3 3 0 18-3 3-14 0-3-3Z" fill="#fff8c8"/>
+          <g id="drone" stroke="#0e1330" stroke-width="2.8" stroke-linejoin="round">
+            <path fill="#ff5b4c" d="m-3 0-29-21 3 13 9 8-9 8-3 13zM6-6l17-4 7 10-7 10L6 6Z"/>
+            <path d="M-16-16h19l13 16L3 16h-19L-6 0Z" fill="#6e3266"/>
+            <circle r="13" fill="#ff5343"/><circle r="8" fill="#171930"/><circle r="3.8" fill="#fff5b3" stroke="none"/>
+          </g>
+        </defs>
+        <ellipse cx="210" cy="175" rx="260" ry="183" fill="url(#haze)"/>
+        <g transform="rotate(-20 207 170)">
+          <ellipse cx="207" cy="170" rx="212" ry="82" stroke="#f7c98c" stroke-opacity=".58"/>
+          <ellipse cx="207" cy="170" rx="230" ry="107" stroke="#f7c98c" stroke-dasharray="3 6" opacity=".49"/>
+          <circle cx="207" cy="170" r="136" fill="url(#sun)" stroke="#ff9271" stroke-width="1.6"/>
+          <g clip-path="url(#disk)">
+            <path d="M64 140H264L120 154h112l-117 15 184 1-223 11zM79 104h203l-141 9H79zM179 72h169v10z" fill="#ffbf75" opacity=".5"/>
+            <path d="M53 130C156 298 339 212 348 57V331H61Z" fill="#9f265c"/>
+            <path d="M51 136C143 279 312 210 341 102V320H55Z" fill="url(#dots)"/>
+            <path d="M70 198h65v-24h5v24h14v28h25v-8h41v-7h12v-32h31v-20h9v-15h3v15h8v47h19v-20h40v130H60Z" fill="#1b2044"/>
+            <path d="M72 252h274v80H72Z" fill="#0e142d"/>
+            <path d="M91 238h264m-244 9h197m-75-57h30m-30 8h28" stroke="#82426c" stroke-width="3" stroke-dasharray="9 3"/>
+          </g>
+          <path d="M-5 170a212 82 0 0 0 424 0" stroke="#ffb377" stroke-width="3" opacity=".72"/>
         </g>
+        <g transform="translate(198 153) rotate(14)">
+          <circle r="100" fill="url(#haze)"/>
+        </g>
+        <use href="#path" stroke="#211643" stroke-width="24"/>
+        <use href="#path" stroke="#6847d6" stroke-width="15"/>
+        <use href="#path" stroke="#b486ff" stroke-width="9"/>
+        <use href="#path" stroke="#f0d8ff" stroke-width="3.4"/>
+        <use href="#path" stroke="#fff" stroke-width="5.4" stroke-dasharray="64 980" class="comet"/>
+        <g class="bullion">
+          <use href="#gold" transform="translate(143 161) rotate(-18)"/>
+          <use href="#gold" transform="translate(174 129) rotate(12) scale(.85)"/>
+          <use href="#gold" transform="translate(195 158) rotate(-4) scale(.92)"/>
+        </g>
+        <use href="#shine" x="118" y="240"/><use href="#shine" x="58" y="106"/><use href="#shine" x="387" y="219"/>
+        <g class="foe">
+          <use href="#drone" transform="translate(44 246) rotate(-24) scale(1.16)"/>
+          <use href="#drone" transform="translate(369 266) rotate(-122) scale(.85)"/>
+        </g>
+        <g class="ship">
+          <g transform="translate(336 106) rotate(-54) scale(1.36)" stroke="#111736" stroke-width="2.6" stroke-linejoin="round">
+            <path fill="#84f9ff" d="M-30-9l-55 12 55 7Z" stroke="none"/>
+            <path fill="#fffacd" d="M-77-39 82 0-67 40-49 10h17v-20h-22Z"/>
+            <path d="m-76-39 51 13 22 11-57-9Z" fill="#f85b47" stroke="none"/>
+            <path d="M-51-11 82 0-49 11l34-11Z" fill="#86baca"/>
+            <path d="M-49 11 82 0-66 40Z" fill="#f6b65c"/>
+            <path d="M-44-12 14-3 82 0 5 7-42 12-34 0Z" fill="#ff6f4c"/>
+            <path d="M-21-7 43 0-22 7-16 0Z" fill="#fff4bd"/>
+            <path d="M-16-4 9-2 20 0-17 4-13 0Z" fill="#111936"/>
+            <path d="M-12-2 11 0-11 1Z" fill="#86f3ff" stroke="none"/>
+            <path d="m-52 26 34-9-10 8-28 9Z" fill="#e75142" stroke="none"/>
+          </g>
+        </g>
+        <use href="#shine" x="252" y="300"/><use href="#shine" x="271" y="46"/>
       </svg>
-    </h1>
-  </header>
-
-  <section id="departure" aria-label="Start game">
-    <div class="record" id="personal" hidden>Personal best <b id="best">0</b></div>
-    <button class="ticket" id="start" type="button">Start run</button>
-    <p>Hold<span class="keys"> Space</span> to orbit. Release on <strong>gold.</strong></p>
-  </section>
-
-  <section id="hud" aria-label="Flight status" hidden>
-    <div class="readout">
-      <div class="points"><strong id="score">00000</strong><span id="combo">×1</span></div>
-      <span id="hull" role="img" aria-label="3 hull points"><i></i><i></i><i></i></span>
     </div>
-    <div class="route" aria-label="Deliveries">
-      <svg viewBox="0 0 24 18" width="19" height="15" fill="currentColor" aria-hidden="true">
-        <path d="M0 2.5 12 11 24 2.5V17H0ZM1 0H23L12 8Z"/>
-      </svg>
-      <span id="delivered">0</span><span class="of" id="goal">/15</span>
+    <div class="boarding">
+      <p>Circle the gold.<br><strong>Cross your trail to steal it.</strong></p>
+      <button class="ticket" id="start" type="button">Start run <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.8"><path d="M3 21L20 4M4 4H20V20"/></svg></button>
+      <div class="extra">
+        <span id="personal" hidden>Best <b id="best">$0</b></span>
+        <a href="./classic.html">Replay Classic</a>
+      </div>
     </div>
   </section>
-  <section id="controls" aria-label="Controls">
-    <button id="sound" type="button" class="utility" aria-label="Sound" aria-pressed="true">
-      <svg viewBox="0 0 24 24" aria-hidden="true">
-        <path d="M3 9h4l5-4v14l-5-4H3Z" fill="currentColor" stroke="none"/>
-        <path class="audible" d="M15 8q4 4 0 8m3-11q7 7 0 14"/>
-        <path class="silent" d="m16 9 6 6m0-6-6 6"/>
-      </svg>
-    </button>
-    <button id="pause" type="button" class="utility" aria-label="Pause" aria-keyshortcuts="P Escape" hidden>
-      <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" stroke="none"><path d="M5 4h5v16H5Zm9 0h5v16h-5Z"/></svg>
-    </button>
-  </section>
-  <div id="hint" hidden></div>
-  <div id="notice" hidden></div>
-  <div class="sr" id="announce" role="status"></div>
 
-  <section id="intermission" hidden aria-labelledby="verdict">
+  <section id="arena" hidden aria-label="Vault">
+    <header id="hud">
+      <div class="metric"><small>Banked</small><b id="score">$0</b></div>
+      <div class="metric haul"><small>Carrying <span id="mult">×1</span></small><b><svg viewBox="0 0 18 18" aria-hidden="true"><path d="m1 5 8-5 8 5-8 5Zm0 2 7 4.5V18l-7-4.5Zm16 0v6.5l-7 4.5v-6.5Z"/></svg><span id="cargo">0</span></b></div>
+      <div class="metric"><small id="room">Vault 01</small><b id="hull" role="img"><i></i><i></i><i></i><em hidden></em></b></div>
+      <button id="pause" class="utility" type="button" aria-label="Pause" aria-keyshortcuts="P Escape">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 4h5v16H5Zm9 0h5v16h-5Z"/></svg>
+      </button>
+    </header>
+    <div class="stage">
+      <canvas id="flight" width="360" height="560" tabindex="-1" aria-label="Night Courier playfield" aria-describedby="controls"></canvas>
+    </div>
+    <footer id="readout">
+      <div class="heat"><span>Heat</span><div><i id="heat"></i></div></div>
+      <div id="exitInfo"><strong id="exit">3 to open</strong><span id="risk">6 for ×2</span></div>
+      <p id="hint"></p>
+    </footer>
+    <div id="stick" hidden aria-hidden="true"><i></i></div>
+    <p class="sr" id="controls">Drag anywhere or use WASD or arrow keys to steer. Collect three gold packages to open the exit. Cross your own trail around cargo or drones to capture them. P or Escape to pause.</p>
+  </section>
+
+  <section id="overlay" aria-labelledby="verdict" hidden>
     <div class="sheet">
-      <div class="heading"><span id="sector">Midnight Post</span><span id="number">01/03</span></div>
-      <h2 id="verdict" tabindex="-1">Paused</h2>
-      <div class="summary">
-        <div><span>Score</span><b id="total">0</b></div>
-        <div><span>Delivered</span><b id="count">0</b></div>
-        <div><span id="bestLabel">Best</span><b id="record">0</b></div>
-      </div>
-      <p id="advice">Hold to orbit. Release when the path turns gold.</p>
-      <div class="decisions">
+      <small id="kicker"></small>
+      <h2 id="verdict"></h2>
+      <p id="advice"></p>
+      <div id="cards" hidden></div>
+      <div id="decisions" hidden>
         <button id="resume" type="button" class="ticket">Resume</button>
-        <button id="restart" type="button" class="plain">Restart</button>
-        <button id="retry" type="button" class="ticket" hidden>Run again</button>
+        <button id="restart" type="button" class="secondary">Restart</button>
+        <button id="retry" type="button" class="ticket">Run again <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.8"><path d="M3 21L20 4M4 4H20V20"/></svg></button>
+        <button id="home" type="button" class="secondary">Back to title</button>
       </div>
     </div>
   </section>
-  <noscript>Enable JavaScript to play Night Courier.</noscript>
+
+  <button id="sound" type="button" class="utility" aria-label="Sound" aria-pressed="true">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+      <path d="M3 9h4l5-4v14l-5-4H3Z" fill="currentColor" stroke="none"/>
+      <path class="audible" d="M15 8q4 4 0 8m3-11q7 7 0 14"/>
+      <path class="silent" d="m16 9 6 6m0-6-6 6"/>
+    </svg>
+  </button>
+  <div class="sr" id="announce" role="status"></div>
+  <noscript>Enable JavaScript to fly.</noscript>
 </main>
 </body>
 </html>

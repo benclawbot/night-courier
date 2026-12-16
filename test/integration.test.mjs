@@ -69,7 +69,10 @@ test('audio waits for unlock, plays engine events, honours mute and pause', asyn
   assert.equal(stats.contexts, 1);
 });
 
-test('the browser entry point and its local module graph ship without missing resources', async () => {
+for (const [entry, modules] of [
+  ['classic.html', ['main', 'engine', 'audio', 'art']],
+  ['index.html', ['blackout-ui', 'blackout-engine', 'blackout-audio', 'blackout-art']],
+]) test(entry+' and its local module graph ship without missing resources', async () => {
   const {readFile} = await import('node:fs/promises');
   const base = new URL('../dist/', import.meta.url);
   const seen = new Set();
@@ -82,6 +85,11 @@ test('the browser entry point and its local module graph ship without missing re
     let refs;
     if (url.pathname.endsWith('.html')) {
       refs = src.matchAll(/<(?:script|link|img)\b[^>]*?\b(?:src|href)=["']([^"']+)["']/gi);
+      if (url.href === new URL('index.html', base).href) {
+        const links = [...src.matchAll(/<a\b[^>]*?\bhref=["']([^"']+)["']/gi)];
+        assert.ok(links.some(([,href])=>new URL(href, url).href === new URL('classic.html', base).href),
+          'Classic is linked from the title screen');
+      }
     } else if (/\.m?js$/.test(url.pathname)) {
       refs = src.matchAll(/\b(?:from\s*|import\s*\(?\s*)["']([^"']+)["']/g);
     } else if (/\.css$/.test(url.pathname)) {
@@ -91,6 +99,6 @@ test('the browser entry point and its local module graph ship without missing re
       if (!/^(?:[a-z]+:|#|\/\/)/i.test(ref)) await walk(new URL(ref, url));
     }
   }
-  await walk(new URL('index.html', base));
-  for (const module of ['engine', 'audio', 'art']) assert.ok(seen.has(new URL(module+'.mjs', base).href), module+' is wired');
+  await walk(new URL(entry, base));
+  for (const module of modules) assert.ok(seen.has(new URL(module+'.mjs', base).href), module+' is wired');
 });
