@@ -1,0 +1,138 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1440" height="580" viewBox="0 0 1440 580" role="img" aria-labelledby="name description">
+<title id="name">Night Courier</title>
+<desc id="description">A folded airmail ship speeds across the rings of a red moon. Hold to orbit, release on gold.</desc>
+<defs>
+  <radialGradient id="sky" cx="72%" cy="47%" r="72%">
+    <stop stop-color="#604169"/><stop offset=".32" stop-color="#233e65"/><stop offset=".85" stop-color="#101938"/><stop offset="1" stop-color="#0b1634"/>
+  </radialGradient>
+  <pattern id="ink" patternUnits="userSpaceOnUse" width="6" height="6" patternTransform="rotate(-31)">
+    <circle r="1.95" cx="3" cy="3" fill="#0b1634"/>
+  </pattern>
+  <pattern id="fleck" patternUnits="userSpaceOnUse" width="149" height="163">
+    <path d="M1 3h1m54 41h2m28 82h1m56-40h1m-42-63h2m-55 80h1m46-37h.5m-90 62h1" stroke="#ffeec2" stroke-width="1" opacity=".55"/>
+    <path d="M19 75h.7m66-46h.8m-52 118h1m75-39h.3" stroke="#67e6e1" stroke-width="1.3" opacity=".65"/>
+  </pattern>
+  <pattern id="stars" fill="#ffefcb" patternUnits="userSpaceOnUse" width="341" height="289">
+    <circle cx="58" cy="34" r="1.7"/><circle cx="306" cy="143" r="2"/><circle cx="175" cy="222" r="1.5"/>
+    <path d="M35 135l2-7 2 7 4 1-4 1-2 7-2-7-4-1z"/>
+    <path stroke="#8cb1c4" d="M97 234l45-21m-98-38 99-46m148-68 27-13" opacity=".45"/>
+  </pattern>
+  <path id="twinkle" d="M0-15 2-2 11 0 2 2 0 15-2 2-11 0-2-2Z"/>
+  <clipPath id="face"><circle r="193"/></clipPath>
+  <g id="belt" fill="none">
+    <ellipse rx="352" ry="88" stroke="#67e6e1" stroke-width="4"/>
+    <ellipse rx="336" ry="82" stroke="#fff1cd" stroke-width="3"/>
+    <ellipse rx="311" ry="77" stroke="#ffcf62" stroke-width="8"/>
+  </g>
+  <clipPath id="front"><rect x="-400" y="0" width="800" height="120"/></clipPath>
+  <path id="route" d="M389 685 C604 441 801 490 998 311"/>
+  <g id="crater">
+    <ellipse cy="2" rx="27" ry="18" fill="#ffc585"/>
+    <ellipse rx="27" ry="18" fill="#a53750"/>
+    <ellipse cx="2" cy="-4" rx="23" ry="14" fill="#e85346"/>
+  </g>
+</defs>
+<rect width="1440" height="580" fill="url(#sky)"/>
+<rect width="1440" height="580" fill="url(#fleck)"/>
+<rect width="1440" height="580" fill="url(#stars)" opacity=".67"/>
+<g transform="translate(1118 298)">
+  <g transform="rotate(-22)">
+    <ellipse rx="453" ry="183" fill="none" stroke="#ffe7c7" stroke-dasharray="3 8" opacity=".55"/>
+    <ellipse rx="473" ry="191" fill="none" stroke="#ffe7c7" opacity=".4"/>
+    <use xlink:href="#belt"/>
+  </g>
+  <circle cx="-3" cy="2" r="196" fill="#67e6e1"/>
+  <circle cx="2" r="196" fill="#ffc585"/>
+  <g clip-path="url(#face)" transform="rotate(-28)">
+    <circle r="194" fill="#ff644b"/>
+    <path fill="#ff9462" d="M-203-99q122 44 287-27-141 84-287 47M-183-151q162 64 252-17-83 92-252 36M-178 56Q0 66 238-37 2 99-178 74M-173-45q133 34 270-5-162 57-270 5"/>
+    <path fill="#ac364e" opacity=".45" d="M-200-131q110 54 253 2-94 44-253 12M-168-43q163 87 395-27-216 132-395 27M10-60q102-36 163-24-73-1-163 24"/>
+    <use xlink:href="#crater" transform="translate(-26 -144) rotate(14)"/>
+    <use xlink:href="#crater" transform="translate(-79 -125) rotate(14) scale(.6)"/>
+    <use xlink:href="#crater" transform="translate(-141 -40) rotate(24) scale(.7)"/>
+    <use xlink:href="#crater" transform="translate(68 -110) rotate(18) scale(.75)"/>
+    <use xlink:href="#crater" transform="translate(-135 102) rotate(25) scale(.9)"/>
+    <circle cx="84" cy="105" r="198" fill="#a53750" opacity=".88"/>
+    <circle cx="112" cy="125" r="197" fill="#502344"/>
+    <circle cx="92" cy="109" r="235" fill="url(#ink)" opacity=".57"/>
+    <path d="M-215-34H-83m111 64h226M0-128h172m-366 115h178M-13 122h68m50-22h71" fill="none" stroke="#ffc585" stroke-width="1.25" opacity=".7"/>
+  </g>
+  <path d="M-193 0A193 193 0 0 1 59-184" fill="none" stroke="#fff1cd" stroke-width="4"/>
+  <g transform="rotate(-22)" clip-path="url(#front)"><use xlink:href="#belt"/></g>
+  <g transform="translate(-302 180) scale(.21)">
+    <circle r="197" fill="#99ffe6"/><circle r="193" fill="#45dedf"/>
+    <g clip-path="url(#face)">
+      <path d="M-183-46 200-175M-206 5 191-125M-200 54 196-79" stroke="#147598" stroke-width="11" opacity=".55"/>
+      <circle cx="94" cy="96" r="190" fill="#147598"/><circle cx="119" cy="117" r="192" fill="#262959"/>
+      <circle cx="50" cy="70" r="244" fill="url(#ink)" opacity=".8"/>
+    </g>
+  </g>
+</g>
+<g fill="none">
+  <use xlink:href="#route" stroke="#0b1634" stroke-width="65"/>
+  <use xlink:href="#route" stroke="#ff644b" stroke-width="54"/>
+  <use xlink:href="#route" stroke="#ffcf62" stroke-width="33"/>
+  <use xlink:href="#route" stroke="#fff1cd" stroke-width="14"/>
+  <use xlink:href="#route" stroke="#fff1cd" stroke-width="2" y="-50"/>
+  <use xlink:href="#route" stroke="#ff644b" stroke-width="3" y="48"/>
+  <path d="M823 344l102-66m-126 26 169-104m-72 12 34-24m3 237 68-44m-146 74 56-33m-171 73 60-32m-113 16 114-55" stroke="#fff1cd" stroke-width="1.8"/>
+  <path d="M615 515l68-39m6-73 88-41m72 18 60-40m-119 122 86-37m-52 41 62-28" stroke="#ffcf62" stroke-width="4"/>
+</g>
+<g transform="translate(1072 264) rotate(-33) scale(4)" stroke-linejoin="round">
+  <path fill="#ff644b" d="M-11-7V7L-46 2-23 0-52-3Z"/>
+  <path fill="#ffcf62" d="M-13-5V5L-33 1-18 0-42-2Z"/>
+  <path fill="#fff1cd" d="M-17-3V3L-34 0Z"/>
+  <path fill="#fff1cd" stroke="#0b1634" stroke-width="3.1" d="M-29-25 40 0-29 25-19 1Z"/>
+  <path fill="white" d="M-29-25 40 0-16-5Z"/>
+  <path fill="#769dbb" d="M-29-25-4-10-16-5-19 1Z"/>
+  <path fill="#2c5078" d="M-19 1-16-5 40 0-17 5Z"/>
+  <path fill="#8ac3c8" d="M-19 1 15 2-29 25Z"/>
+  <path fill="#40768b" d="M-19 1-10 4-29 25Z"/>
+  <path fill="#fff1cd" stroke="#0b1634" stroke-width=".8" d="M-29 25-8 4 40 0Z"/>
+  <path fill="white" d="M-29 25-8 4 7 3Z"/>
+  <path fill="#ff644b" d="M-27 24-22 19 9 10ZM-29-25-17-21-9-13-20-17Z"/>
+  <path fill="#0b1634" d="M-22-16-16-14-10-9-16-10Z"/>
+  <path fill="#fff1cd" stroke="#0b1634" stroke-width="1.4" d="M-25-2-14-6 33 0-14 4-25 2Z"/>
+  <path fill="#ffcf62" d="M-25-1H5L-18 2H-25Z"/>
+  <path fill="#0b1634" d="M-7-2 1-3 12-.5 2 1H-7Z"/>
+  <path fill="#67e6e1" d="M-6-1 1-2 7-.7-4-.3Z"/>
+  <path fill="#ff644b" d="M-24-2-20-3V3L-24 2ZM-13 13l3-1 1-2.5-3 1ZM-4 9.7l3-1 1-2.5-3 1Z"/>
+  <path fill="#0b1634" d="M-8.5 11.35l3-1 1-2.5-3 1ZM.5 8l3-1 1-2.5-3 1Z"/>
+  <circle cx="-1" cy="-7.9" r="2.1" fill="#ffcf62" stroke="#0b1634" stroke-width=".9"/>
+  <path d="M7-6 17-3.5" stroke="#0b1634" stroke-width=".6"/>
+  <path d="M-9 5.3 19 1.9" stroke="#e6af66" stroke-width=".54"/>
+</g>
+<g fill="#fff1cd">
+  <use xlink:href="#twinkle" x="779" y="163"/><use xlink:href="#twinkle" x="1326" y="440"/>
+  <use xlink:href="#twinkle" x="1290" y="76"/><use xlink:href="#twinkle" x="993" y="487"/>
+  <use xlink:href="#twinkle" x="671" y="350"/>
+</g>
+<g transform="translate(92 64)" fill="#67e6e1">
+  <path d="M1 7h12l-1 3H3zm4 5h6l-1 3H7zm11-7 8 10L42 5l-5 16H11zM18 3h22L25 11z"/>
+  <text x="58" y="20" font-family="monospace" font-weight="bold" letter-spacing="6" font-size="22">ORBITAL POST</text>
+</g>
+<g transform="translate(78 132) scale(1.66)" fill="#fff1cd" fill-rule="evenodd">
+        <g transform="translate(24 1) skewX(-8)">
+          <defs><g id="wordmark">
+            <path d="M1 0h26l18 47V0h21v87H41L22 40v47H1Z"/>
+            <path d="M73 0h25v87H73Z"/>
+            <path d="M105 22Q105 0 128 0h24q22 0 22 21v11h-24v-9q0-5-5-5h-10q-5 0-5 5v41q0 5 5 5h9q6 0 6-5v-9h-11V39h35v27q0 21-22 21h-24q-23 0-23-22Z"/>
+            <path d="M181 0h25v33h17V0h25v87h-25V54h-17v33h-25Z"/>
+            <path d="M254 0h70v21h-22v66h-26V21h-22Z"/>
+            <path fill="#ff644b" d="M314 68h29v19h-29Zm10-27h19v18h-19Z"/>
+            <g transform="translate(1 94)">
+              <path d="M0 18Q0 0 18 0h17q18 0 18 18v12H33V19q0-4-4-4h-5q-4 0-4 4v35q0 4 4 4h5q4 0 4-4V43h20v12q0 18-18 18H18Q0 73 0 55Z"/>
+              <path d="M58 18Q58 0 76 0h18q18 0 18 18v37q0 18-18 18H76Q58 73 58 55Zm20 1v35q0 4 4 4h6q4 0 4-4V19q0-4-4-4h-6q-4 0-4 4Z"/>
+              <path d="M117 0h20v54q0 4 4 4h6q4 0 4-4V0h20v55q0 18-18 18h-18q-18 0-18-18Z"/>
+              <path id="r" d="M177 0h34q18 0 18 17v12q0 11-10 15l13 29h-22l-10-26h-3v26h-20Zm20 15v18h8q4 0 4-4V19q0-4-4-4Z"/>
+              <path d="M236 0h20v73h-20Z"/>
+              <path d="M262 0h44v16h-24v12h21v15h-21v14h24v16h-44Z"/>
+              <use xlink:href="#r" x="134"/>
+            </g>
+          </g>
+          </defs><use xlink:href="#wordmark" transform="translate(-1 4)" fill="#ff644b" />
+          <use xlink:href="#wordmark" />
+        </g>
+      </g>
+<text x="80" y="477" font-size="31" font-weight="bold" font-family="sans-serif" fill="#fff1cd">Hold to orbit. Release on <tspan fill="#ffcf62">gold.</tspan></text>
+</svg>

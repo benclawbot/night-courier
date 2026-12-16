@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#10162f">
+  <meta name="description" content="A one-button orbital delivery game. Swing around moons, launch on gold and thread the rings on your night shift.">
+  <title>Night Courier · Orbital Arcade</title>
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./main.mjs"></script>
+</head>
+<body data-phase="title">
+<main aria-label="Night Courier">
+  <canvas id="flight" tabindex="0" aria-label="Night Courier playfield" aria-describedby="instructions">Night Courier needs a browser with Canvas support.</canvas>
+  <p id="instructions" class="sr">Hold anywhere on the flight screen, or hold Space, to orbit a moon. Release when the guide turns gold. Aim through each ring, and keep all three hull points. Press P or Escape to pause.</p>
+
+  <header id="intro">
+    <div class="imprint">
+      <svg viewBox="0 0 44 24" aria-hidden="true" fill="currentColor">
+        <path d="M1 7h12l-1 3H3zm4 5h6l-1 3H7zm11-7 8 10L42 5l-5 16H11zM18 3h22L25 11z"/>
+      </svg>
+      Orbital Post
+    </div>
+    <h1>
+      <span class="sr">Night Courier</span>
+      <!-- Hand-lettered two-line launch insignia. -->
+      <svg viewBox="0 0 384 172" aria-hidden="true" fill="currentColor" fill-rule="evenodd">
+        <g transform="translate(24 1) skewX(-8)">
+          <defs><g id="wordmark">
+            <path d="M1 0h26l18 47V0h21v87H41L22 40v47H1Z"/>
+            <path d="M73 0h25v87H73Z"/>
+            <path d="M105 22Q105 0 128 0h24q22 0 22 21v11h-24v-9q0-5-5-5h-10q-5 0-5 5v41q0 5 5 5h9q6 0 6-5v-9h-11V39h35v27q0 21-22 21h-24q-23 0-23-22Z"/>
+            <path d="M181 0h25v33h17V0h25v87h-25V54h-17v33h-25Z"/>
+            <path d="M254 0h70v21h-22v66h-26V21h-22Z"/>
+            <path fill="var(--coral)" d="M314 68h29v19h-29Zm10-27h19v18h-19Z"/>
+            <g transform="translate(1 94)">
+              <path d="M0 18Q0 0 18 0h17q18 0 18 18v12H33V19q0-4-4-4h-5q-4 0-4 4v35q0 4 4 4h5q4 0 4-4V43h20v12q0 18-18 18H18Q0 73 0 55Z"/>
+              <path d="M58 18Q58 0 76 0h18q18 0 18 18v37q0 18-18 18H76Q58 73 58 55Zm20 1v35q0 4 4 4h6q4 0 4-4V19q0-4-4-4h-6q-4 0-4 4Z"/>
+              <path d="M117 0h20v54q0 4 4 4h6q4 0 4-4V0h20v55q0 18-18 18h-18q-18 0-18-18Z"/>
+              <path id="r" d="M177 0h34q18 0 18 17v12q0 11-10 15l13 29h-22l-10-26h-3v26h-20Zm20 15v18h8q4 0 4-4V19q0-4-4-4Z"/>
+              <path d="M236 0h20v73h-20Z"/>
+              <path d="M262 0h44v16h-24v12h21v15h-21v14h24v16h-44Z"/>
+              <use href="#r" x="134"/>
+            </g>
+          </g>
+          </defs><use href="#wordmark" transform="translate(-1 4)" fill="var(--coral)" />
+          <use href="#wordmark" />
+        </g>
+      </svg>
+    </h1>
+  </header>
+
+  <section id="departure" aria-label="Start game">
+    <div class="record" id="personal" hidden>Personal best <b id="best">0</b></div>
+    <button class="ticket" id="start" type="button">Start run</button>
+    <p>Hold<span class="keys"> Space</span> to orbit. Release on <strong>gold.</strong></p>
+  </section>
+
+  <section id="hud" aria-label="Flight status" hidden>
+    <div class="readout">
+      <div class="points"><strong id="score">00000</strong><span id="combo">×1</span></div>
+      <span id="hull" role="img" aria-label="3 hull points"><i></i><i></i><i></i></span>
+    </div>
+    <div class="route" aria-label="Deliveries">
+      <svg viewBox="0 0 24 18" width="19" height="15" fill="currentColor" aria-hidden="true">
+        <path d="M0 2.5 12 11 24 2.5V17H0ZM1 0H23L12 8Z"/>
+      </svg>
+      <span id="delivered">0</span><span class="of" id="goal">/15</span>
+    </div>
+  </section>
+  <section id="controls" aria-label="Controls">
+    <button id="sound" type="button" class="utility" aria-label="Sound" aria-pressed="true">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M3 9h4l5-4v14l-5-4H3Z" fill="currentColor" stroke="none"/>
+        <path class="audible" d="M15 8q4 4 0 8m3-11q7 7 0 14"/>
+        <path class="silent" d="m16 9 6 6m0-6-6 6"/>
+      </svg>
+    </button>
+    <button id="pause" type="button" class="utility" aria-label="Pause" aria-keyshortcuts="P Escape" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" stroke="none"><path d="M5 4h5v16H5Zm9 0h5v16h-5Z"/></svg>
+    </button>
+  </section>
+  <div id="hint" hidden></div>
+  <div id="notice" hidden></div>
+  <div class="sr" id="announce" role="status"></div>
+
+  <section id="intermission" hidden aria-labelledby="verdict">
+    <div class="sheet">
+      <div class="heading"><span id="sector">Midnight Post</span><span id="number">01/03</span></div>
+      <h2 id="verdict" tabindex="-1">Paused</h2>
+      <div class="summary">
+        <div><span>Score</span><b id="total">0</b></div>
+        <div><span>Delivered</span><b id="count">0</b></div>
+        <div><span id="bestLabel">Best</span><b id="record">0</b></div>
+      </div>
+      <p id="advice">Hold to orbit. Release when the path turns gold.</p>
+      <div class="decisions">
+        <button id="resume" type="button" class="ticket">Resume</button>
+        <button id="restart" type="button" class="plain">Restart</button>
+        <button id="retry" type="button" class="ticket" hidden>Run again</button>
+      </div>
+    </div>
+  </section>
+  <noscript>Enable JavaScript to play Night Courier.</noscript>
+</main>
+</body>
+</html>
