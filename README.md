@@ -1,5 +1,7 @@
 # Night Courier: Blackout Run
 
+![Night Courier · Project House](assets/project-house-game-hero.webp)
+
 **[Play Blackout Run](https://night-courier.benclawbot.chatgpt.site/)** · [Replay Classic](https://night-courier.benclawbot.chatgpt.site/classic.html) · [Source](https://github.com/benclawbot/night-courier)
 
 Your flight trail is a getaway tool. Take three pieces of gold and leave, or turn back, draw a loop around the whole cache and catch the pursuit drones inside it.
